@@ -41,7 +41,7 @@ export const torrentDetails = z.object({
             message: "Invalid IMDb ID format",
         }),
     language: z.coerce.string().nullable().optional(),
-    textlanguage: z.string().nullable().optional(),
+    textlanguage: z.coerce.string().nullable().optional(),
     info_hash: z.string(),
 });
 
