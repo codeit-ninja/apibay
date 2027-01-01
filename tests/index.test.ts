@@ -181,6 +181,23 @@ describe("APIBay", () => {
 
             expect(result.imdb).toBeNull();
         });
+
+        it.each([
+            [1, "1"],
+            ["1", "1"],
+            [null, null],
+            [undefined, undefined],
+        ])("transforms textlanguage %s to %s with transform enabled", async (textlanguage, expected) => {
+            vi.stubGlobal(
+                "fetch",
+                makeFetch({ ...mockTorrentDetails, textlanguage }),
+            );
+
+            const api = new APIBay({ transform: true });
+            const result = await api.getDetails(1);
+
+            expect(result.textlanguage).toBe(expected);
+        });
     });
 
     describe("getByUser", () => {
