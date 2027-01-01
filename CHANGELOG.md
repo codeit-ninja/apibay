@@ -1,5 +1,11 @@
 # apibay.org
 
+## 2.0.2
+
+### Patch Changes
+
+- aa38cc0: Fix `getDetails()` validation error when `textlanguage` is returned as a number.
+
 ## 2.0.1
 
 ### Patch Changes
